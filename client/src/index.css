@@ -1,0 +1,349 @@
+@import url("https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&family=Outfit:wght@100..900&display=swap");
+@import "tailwindcss";
+
+* {
+    font-family: "Outfit", "Inter";
+}
+
+
+
+@layer utilities {
+    /* Card styles */
+    .card {
+        @apply bg-white rounded-lg border border-slate-200/70;
+    }
+    .card-hover {
+        @apply hover:-translate-y-0.5 transition-all duration-300;
+    }
+
+    .hr-dashboard {
+        @apply w-full min-w-0 p-3 sm:p-5 lg:p-6;
+    }
+
+    .dashboard-grid {
+        @apply grid grid-cols-1 gap-4;
+        @apply lg:grid-cols-2;
+        @apply items-stretch;
+    }
+
+    /* -----------------------------------------
+        DASHBOARD CARD
+    ----------------------------------------- */
+
+    .dashboard-card {
+        @apply min-w-0 overflow-hidden;
+        @apply rounded-lg border border-gray-200;
+        @apply bg-white p-4;
+        @apply shadow-sm;
+        @apply flex flex-col;
+    }
+
+    .dashboard-card-header {
+        @apply flex items-center justify-between;
+        @apply gap-2 mb-4;
+    }
+
+    .dashboard-card-title {
+        @apply text-sm font-semibold text-gray-800;
+        @apply truncate;
+    }
+
+    .dashboard-select {
+        @apply max-w-32 cursor-pointer;
+        @apply rounded-md border border-gray-200;
+        @apply bg-gray-50 px-2 py-1;
+        @apply text-xs text-gray-600;
+        @apply outline-none;
+        @apply focus:border-indigo-400;
+    }
+
+    /* -----------------------------------------
+                     CHARTS
+    ----------------------------------------- */
+
+    .chart-container {
+        @apply w-full min-w-0;
+        height: 240px;
+    }
+
+    .chart-legend {
+        @apply flex flex-wrap items-center;
+        @apply gap-x-4 gap-y-2;
+        @apply mt-3 text-xs text-gray-500;
+    }
+
+    .chart-legend span {
+        @apply flex items-center gap-1.5;
+    }
+
+    .legend-dot {
+        @apply inline-block h-2.5 w-2.5 rounded-full;
+    }
+
+    .legend-present {
+        @apply bg-[#e6654e];
+    }
+
+    .legend-late {
+        @apply bg-[#f5c84c];
+    }
+
+    .legend-absent {
+        @apply bg-[#f4dce3];
+    }
+
+    /* -----------------------------------------
+     LEAVE TRENDS
+    ----------------------------------------- */
+
+    .leave-trends-grid {
+    @apply grid grid-cols-1 gap-3;
+    @apply sm:grid-cols-2;
+    }
+
+    .leave-trend-card {
+    @apply flex min-w-0 items-center gap-2;
+    @apply rounded-lg border border-gray-200;
+    @apply bg-gray-50 p-3;
+    }
+
+    .leave-trend-circle {
+    @apply flex h-10 w-10 shrink-0;
+    @apply items-center justify-center;
+    @apply rounded-full text-xs font-semibold;
+    @apply text-gray-700;
+    @apply border border-gray-200;
+    @apply bg-white;
+    }
+
+    .leave-trend-circle.blue {
+    @apply bg-blue-50 text-blue-700;
+    }
+
+    .leave-trend-circle.red {
+    @apply bg-red-50 text-red-700;
+    }
+
+    .leave-trend-circle.orange {
+    @apply bg-orange-50 text-orange-700;
+    }
+
+    .leave-trend-circle.green {
+    @apply bg-green-50 text-green-700;
+    }
+
+    .leave-trend-content {
+    @apply relative min-w-0 flex-1;
+    }
+
+    .leave-trend-content h3 {
+    @apply truncate text-xs font-semibold text-gray-800;
+    }
+
+    .leave-trend-content p {
+    @apply mt-1 text-xs text-gray-500;
+    }
+
+    .leave-trend-change {
+    @apply absolute right-0 top-0;
+    @apply flex items-center gap-0.5;
+    @apply text-[10px] font-medium;
+    }
+
+    .leave-trend-change.positive {
+    @apply text-green-600;
+    }
+
+    .leave-trend-change.negative {
+    @apply text-red-500;
+    }
+
+    /* -----------------------------------------
+     LEAVE APPLICATIONS
+    ----------------------------------------- */
+
+    .dashboard-icon-button {
+        @apply flex h-7 w-7 shrink-0;
+        @apply items-center justify-center;
+        @apply rounded-md border border-gray-200;
+        @apply text-gray-500;
+        @apply transition-colors;
+        @apply hover:bg-gray-100 hover:text-gray-800;
+    }
+
+    .leave-application-list {
+        @apply flex flex-col;
+    }
+
+    .leave-application-item {
+        @apply flex min-w-0 items-center gap-2;
+        @apply border-b border-gray-100;
+        @apply py-3;
+    }
+
+    .leave-application-item:last-child {
+        @apply border-b-0;
+    }
+
+    .employee-avatar {
+        @apply h-9 w-9 shrink-0;
+        @apply rounded-full object-cover;
+        @apply border border-gray-200;
+    }
+
+    .leave-application-details {
+        @apply min-w-0 flex-1;
+    }
+
+    .leave-application-details h3 {
+        @apply truncate text-xs font-semibold text-gray-800;
+    }
+
+    .leave-application-details p {
+        @apply mt-0.5 truncate text-[10px] text-gray-500;
+    }
+
+    .leave-application-details span {
+        @apply mt-1 block truncate text-[10px] text-gray-500;
+    }
+
+    .leave-status {
+        @apply shrink-0 rounded-md px-2 py-1;
+        @apply text-[10px] font-medium;
+    }
+
+    .leave-status.pending {
+        @apply bg-red-50 text-red-600;
+    }
+
+    .leave-status.approved {
+        @apply bg-emerald-50 text-emerald-700;
+    }
+
+    .leave-status.rejected {
+        @apply bg-gray-100 text-gray-600;
+    }
+
+    /* Button styles */
+    .btn-primary {
+        @apply inline-flex items-center justify-center gap-2
+        bg-gradient-to-r from-indigo-600 to-indigo-500
+        text-white px-5 py-2.5 rounded-md text-sm font-medium
+        whitespace-nowrap
+        hover:from-indigo-700 hover:to-indigo-600
+        transition-all duration-200
+        shadow-md shadow-indigo-500/25
+        active:scale-[0.98];
+    }
+
+    .btn-secondary {
+        @apply inline-flex items-center justify-center gap-2
+        bg-white text-slate-700
+        border border-slate-200
+        px-5 py-2.5 rounded-md text-sm font-medium
+        whitespace-nowrap
+        hover:bg-slate-50 hover:border-slate-300
+        transition-all duration-200;
+    }
+
+    /* Input, Select, Textarea styles */
+    input,
+    select,
+    textarea {
+        @apply w-full px-4 py-2.5 bg-slate-50/50 border border-slate-200 rounded-md
+            focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-400
+            transition-all duration-200 text-sm placeholder:text-slate-400;
+    }
+
+    /* Table styles */
+    .table-modern {
+        @apply w-full text-left text-sm;
+    }
+    .table-modern thead {
+        @apply text-xs font-semibold text-slate-500 uppercase tracking-wider;
+    }
+    .table-modern thead th {
+        @apply px-6 py-4 bg-slate-50/80;
+    }
+    .table-modern tbody {
+        @apply divide-y divide-slate-100;
+    }
+    .table-modern tbody tr {
+        @apply hover:bg-slate-50/50 transition-colors duration-150;
+    }
+    .table-modern tbody td {
+        @apply px-6 py-4;
+    }
+
+    /* Badge styles */
+    .badge {
+        @apply inline-flex items-center px-2.5 py-1 rounded-md text-xs;
+    }
+    .badge-success {
+        @apply bg-emerald-50 text-emerald-700 ring-1 ring-emerald-600/10;
+    }
+    .badge-warning {
+        @apply bg-amber-50 text-amber-700 ring-1 ring-amber-600/10;
+    }
+    .badge-danger {
+        @apply bg-rose-50 text-rose-700 ring-1 ring-rose-600/10;
+    }
+
+    /* Page header */
+    .page-header {
+        @apply mb-8;
+    }
+    .page-title {
+        @apply text-2xl font-medium text-slate-900 tracking-tight;
+    }
+    .page-subtitle {
+        @apply text-slate-500 text-sm mt-1;
+    }
+
+    /* Animations */
+    .animate-fade-in {
+        animation: fadeIn 0.4s ease-out;
+    }
+    .animate-slide-up {
+        animation: slideUp 0.4s ease-out;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    @apply bg-transparent;
+}
+::-webkit-scrollbar-thumb {
+    @apply bg-slate-300 rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-400;
+}
+
+/* Selection */
+::selection {
+    @apply bg-indigo-100 text-indigo-900;
+}
