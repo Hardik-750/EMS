@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useState } from "react"
 import { dummyAttendanceData } from "../assets/assests"
 import Loading from "../components/Loading"
+import CheckInButton from "../components/attendance/CheckInButton"
+import AttendanceStats from "../components/attendance/AttendanceStats"
+import AttendanceHistory from "../components/attendance/AttendanceHistory"
 
 const Attendance = () => {
   const [history, setHistory] = useState<(typeof dummyAttendanceData)[number][]>([])
@@ -39,9 +42,17 @@ const Attendance = () => {
       </div>
     ):(
       <div className="mb-8">
-        check In button
+        <CheckInButton
+          todayRecord={todayRecord ? {
+            checkInTime: todayRecord.checkIn,
+            checkoutTime: todayRecord.checkOut,
+          } : undefined}
+          onAction={fetchData}
+        />
       </div>
     )}
+    <AttendanceStats history={history} />
+    <AttendanceHistory history={history} />
     </div>
     
   )

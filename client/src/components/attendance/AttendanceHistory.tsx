@@ -1,5 +1,8 @@
+interface AttendanceHistoryProps{
+  history: { date: string; checkIn: string; checkOut: string }[]
+}
 
-const AttendanceHistory = () => {
+const AttendanceHistory = ({ history }: AttendanceHistoryProps) => {
   return (
     <div>
       
