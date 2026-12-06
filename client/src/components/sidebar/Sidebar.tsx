@@ -13,7 +13,7 @@ const Sidebar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   // Temporary frontend testing data
-  const role: UserRole = "ADMIN";
+  const role: UserRole = "EMPLOYEE";
 
   const userName =
     `${dummyProfileData.firstName} ${dummyProfileData.lastName}`;
