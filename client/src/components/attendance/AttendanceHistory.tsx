@@ -37,8 +37,9 @@ const AttendanceHistory = ({ history }: AttendanceHistoryProps) => {
                   No attendance records found.
                 </td>
               </tr>
-            ) : (
+            ) : ( 
               history.map((entry, index) => (
+                
                 <tr key={index}>
                   <td className="px-6 py-4">{format(new Date(entry.date), "MM/dd/yyyy")}</td>
                   <td className="px-6 py-4">{entry.checkIn ? format(new Date(entry.checkIn), "hh:mm a") : "-"}</td>
