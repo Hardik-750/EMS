@@ -2,14 +2,18 @@ import { useCallback, useEffect, useState } from "react";
 import { dummyLeaveData } from "../assets/assests.tsx";
 import Loading from "../components/Loading.tsx";
 import { PalmtreeIcon, PlusIcon, ThermometerIcon, UmbrellaIcon } from "lucide-react";
+import LeaveHistory from "../components/leave/LeaveHistory.tsx";
+import ApplyLeaveModal from "../components/leave/ApplyLeaveModal.tsx";
 
 const Leave = () => {
-  const [leaves, setLeaves] = useState<(typeof dummyLeaveData)[number][]>([]);
+  const [leaves, setLeaves] = useState<any[]>([]);
   const [loading , setLoading] = useState(true)
   const [showModel, setShowModel] = useState(false)
   const [isDeleted, setIsDeleted] = useState(false)
 
   const isAdmin = false;
+
+  
 
   const fetchLeaves = useCallback(()=>{
     setLeaves(dummyLeaveData)
@@ -40,10 +44,10 @@ const Leave = () => {
     <div className="animate-fade-in">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
         <div>
-          <h2>Leave Management</h2>
-          <p>{isAdmin ? "Manage leave applications" : "Your leave history and requests"}</p>
+          <h2 className="page-title">Leave Management</h2>
+          <p className="page-subtitle">{isAdmin ? "Manage leave applications" : "Your leave history and requests"}</p>
         </div>
-        {isAdmin && isDeleted &&(
+        {!isAdmin && !isDeleted &&(
         <button className="btn-primary flex items-center 
         gap-2 w-full sm:w-auto justify-center" onClick={()=>setShowModel(true)}>
           <PlusIcon className="w-4 h-4" />Apply for Leave</button>
@@ -81,6 +85,9 @@ const Leave = () => {
         </div>
       )}
 
+      <LeaveHistory leaves={leaves} isAdmin={isAdmin} onUpdate={fetchLeaves} />
+
+      <ApplyLeaveModal open={showModel} onClose={() => setShowModel(false)} onSuccess={fetchLeaves} />
     </div>
   )
 }

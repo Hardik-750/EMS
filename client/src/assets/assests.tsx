@@ -451,3 +451,20 @@ export function getDayTypeDisplay(record: AttendanceRecord) {
     }
     return { label: "—", className: "" };
 }
+export interface LeaveHistoryProps {
+  leaves: {
+    _id: string
+    employeeId: string
+    createdAt: string
+    updatedAt: string
+    id: string
+    startDate: string
+    endDate: string
+    reason: string
+    type: string
+    status: string
+    employee: (typeof dummyEmployeeData)[number]
+  }[]
+  isAdmin: boolean
+  onUpdate: (leaveId: string, status: string) => void
+}
