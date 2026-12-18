@@ -46,7 +46,7 @@ const ApplyLeaveModal = ({ open, onClose, onSuccess } : ApplyLeaveModalProps) =>
                             <option value="annual">Annual Leave</option>
                             <option value="sick">Sick Leave</option>
                             <option value="casual">Casual Leave</option>
-                        </select>
+                        </select>  
                     </div>
                     <div className="mb-4">
                         <label className="block text-sm font-medium text-slate-700 mb-1">Start Date</label>

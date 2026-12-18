@@ -82,7 +82,7 @@ const employeeNavItems: NavItem[] = [
   { name: "My Attendance", href: "/my-attendance", icon: Clock },
   { name: "My Leave", href: "/leave", icon: Plane },
   { name: "My Tasks", href: "/my-tasks", icon: ClipboardList },
-  { name: "My Salary", href: "/my-salary", icon: Wallet },
+  { name: "My Salary", href: "/payslip", icon: Wallet },
   { name: "My Goals & Reviews", href: "/my-performance", icon: Target },
   { name: "Notifications", href: "/notifications", icon: Bell },
 ];
