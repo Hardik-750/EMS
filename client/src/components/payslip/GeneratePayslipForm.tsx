@@ -1,4 +1,4 @@
-import { Plus, X } from "lucide-react";
+import { Loader2, Plus, X } from "lucide-react";
 import { useState, type FormEvent } from "react";
 
 
@@ -59,6 +59,32 @@ const GeneratePayslipForm = ({ employees, onSuccess }: GeneratePayslipFormProps)
             <div>
                 <label className="block text-sm font-medium text-slate-700 mb-2">Year</label>
                 <input type="number" name="year" defaultValue={new Date().getFullYear()} />
+            </div>
+            {/*Basic Salary */}
+            <div>
+                <label className="block text-sm font-medium text-slate-700 mb-2">Basic Salary</label>
+                <input type="number" name="basicSalary" defaultValue={0} />
+            </div>
+            {/* Allowances */}
+            <div>
+                <label className="block text-sm font-medium text-slate-700 mb-2">Allowances</label>
+                <input type="number" name="allowances" defaultValue={0} />
+            </div>
+            {/* Deductions */}
+            <div>
+                <label className="block text-sm font-medium text-slate-700 mb-2">Deductions</label>
+                <input type="number" name="deductions" defaultValue={0} />
+            </div>
+
+            {/* Button */}
+            <div className="flex justify-end gap-3 mt-4">
+                <button onClick={()=>setIsOpen(false)} type="button" className="btn-secondary">
+                    Cancel
+                </button>
+                <button type="submit" className="btn-primary flex items-center" disabled={loading}>
+                    {loading && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
+                    Generate 
+                </button>
             </div>
             
         </form>
