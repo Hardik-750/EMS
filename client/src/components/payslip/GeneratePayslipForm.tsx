@@ -1,17 +1,14 @@
 import { Loader2, Plus, X } from "lucide-react";
 import { useState, type FormEvent } from "react";
+import type { GeneratePayslipFormProps } from "../../assets/assests.tsx";
 
 
-interface GeneratePayslipFormProps{
-    employees: { id: string; firstName: string; lastName: string; position: string }[],
-    onSuccess: string,
-}
-
-
-const GeneratePayslipForm = ({ employees, onSuccess }: GeneratePayslipFormProps) => {
+const GeneratePayslipForm = async ({ employees, onSuccess }: GeneratePayslipFormProps) => {
     const [isOpen, setIsOpen] = useState(false);
     const [loading, setLoading] = useState(false);
 
+    await onSuccess();
+    setIsOpen(false);
     if(!isOpen) return (
         <button onClick={()=>setIsOpen(true)}
         className="btn-primary flex items-center gap-2"

@@ -276,6 +276,7 @@ export const dummyPayslipData = [
 ];
 
 
+
 export const attendanceData: AttendanceData[] = [
   { month: "Jan", onTime: 380, late: 65, absent: 35 },
   { month: "Feb", onTime: 365, late: 70, absent: 45 },
@@ -451,6 +452,12 @@ export function getDayTypeDisplay(record: AttendanceRecord) {
     }
     return { label: "—", className: "" };
 }
+
+export interface GeneratePayslipFormProps{
+    employees: (typeof dummyEmployeeData),
+    onSuccess: () => void | Promise<void>,
+}
+
 export interface LeaveHistoryProps {
   leaves: {
     _id: string
