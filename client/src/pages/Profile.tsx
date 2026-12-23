@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react"
-import { dummyProfileData } from "../assets/assests"
+import { dummyProfileData } from "../assets/assests.tsx"
 import Loading from "../components/Loading.tsx"
 import { Lock } from "lucide-react"
 import ProfileForm from "../components/ProfileForm.tsx"
+import ChangePasswordModal from "../components/ChangePasswordModal.tsx"
 
-const Settings = () => {
+const Profile = () => {
   const [profile, setProfile] = useState<typeof dummyProfileData | null>(null)
   const [loading, setLoading] = useState(true)
   const [showPasswordModal, setShowPasswordModal] = useState(false)
@@ -24,8 +25,8 @@ const Settings = () => {
   return (
     <div className="animated-fade-in">
       <div className="page-header">
-        <h1 className="page-title">Settings</h1>
-        <p className="page-subtitle">Manage your account settings</p>
+        <h1 className="page-title">Profile</h1>
+        <p className="page-subtitle">Manage your account</p>
       </div>
       {profile && <ProfileForm initialData={profile} />} 
 
@@ -44,8 +45,9 @@ const Settings = () => {
           Change
         </button>
       </div>
+      <ChangePasswordModal open={showPasswordModal} onClose={()=>setShowPasswordModal(false)} />
     </div>
   )
 }
 
-export default Settings
+export default Profile

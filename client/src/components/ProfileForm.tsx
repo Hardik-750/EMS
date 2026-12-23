@@ -69,8 +69,9 @@ const ProfileForm = ({ initialData = {} }: ProfileFormProps) => {
           <div className="flex justify-end pt-2">
             <button type="submit" disabled={loading}
             className="btn-primary flex items-center gap-2 justify-center w-full sm:w-auto">
-              {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4/>}
-              Save Changes</button>
+              {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
+              Save Changes
+            </button>
           </div>
         )}
       </div>

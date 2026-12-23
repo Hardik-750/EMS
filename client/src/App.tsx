@@ -9,8 +9,8 @@ import Leave from "./pages/Leave";
 import Payslip from "./pages/Payslip";
 import Attendance from "./pages/Attendance";
 import PrintPaySlip from "./pages/PrintPaySlip";
-import Settings from "./pages/Settings";
 import LoginForm from "./components/LoginForm";
+import Profile from "./pages/Profile";
 
 
 
@@ -43,10 +43,11 @@ const App = () => {
           <Route path = "/leave" element= {<Leave/>}/>
           <Route path = "/payslip" element= {<Payslip />}/>
           <Route path = "/attendance" element= {<Attendance/>}/>
-          <Route path = "/setting" element= {<Settings/>}/>
+          <Route path = "/profile" element= {<Profile/>}/>
         
         </Route>
         <Route path= "/print/payslip/:id" element={<PrintPaySlip />} />
+
         <Route path= "*" element={<Navigate to={"/dashboard"} replace />} />
       </Routes>
     </>

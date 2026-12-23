@@ -3,12 +3,11 @@ import { useState, type FormEvent } from "react";
 import type { GeneratePayslipFormProps } from "../../assets/assests.tsx";
 
 
-const GeneratePayslipForm = async ({ employees, onSuccess }: GeneratePayslipFormProps) => {
+const GeneratePayslipForm =  ({ employees, onSuccess }: GeneratePayslipFormProps) => {
     const [isOpen, setIsOpen] = useState(false);
     const [loading, setLoading] = useState(false);
 
-    await onSuccess();
-    setIsOpen(false);
+
     if(!isOpen) return (
         <button onClick={()=>setIsOpen(true)}
         className="btn-primary flex items-center gap-2"
@@ -17,6 +16,7 @@ const GeneratePayslipForm = async ({ employees, onSuccess }: GeneratePayslipForm
 
     const handleSubmit = async (e: FormEvent<HTMLFormElement>)=>{
         e.preventDefault();
+        await onSuccess();
     }
     return (
     <div className="fixed inset-0 bg-black/40 backdrop-blur-sm 
